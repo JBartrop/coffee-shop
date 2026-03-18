@@ -1,7 +1,13 @@
+import gsap from 'gsap';
 import CoffeeShop from './coffeeShop'
 import Error from './error'
 import MainLayout from './layout/mainLayout'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, useGSAP);
 
 
 function App() {

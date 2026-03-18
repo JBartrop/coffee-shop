@@ -1,5 +1,5 @@
 import React, { type ReactNode, useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+// import { Link } from "react-router-dom";
 
 interface NavbarProps{
     id: number;
@@ -106,7 +106,7 @@ useEffect(() => {
     return (
         <section>
             <header>
-                <nav className="fixed bg-background/5 bg-opacity-50 backdrop-blur-sm max-w-310  ease-in-out p-5 rounded-lg border-background/40 border text-foreground top-8 left-1/2 transform -translate-x-1/2 w-11/12 h-17.5 z-100 duration-300">
+                <nav className="fixed bg-background/50 bg-opacity-50 backdrop-blur-sm max-w-310  ease-in-out p-5 rounded-lg border-background/40 border text-foreground top-8 left-1/2 transform -translate-x-1/2 w-11/12 h-19 z-100 duration-300">
                     {/* desktop */}
                     <div className="max-w-325 mx-auto sm:flex hidden justify-between items-center ">
                         <div className="icon">
@@ -118,9 +118,9 @@ useEffect(() => {
                                     const isActive = active === item.link;
                                     return(
                                         <li key={item.id} className={`md:ml-5 ml-3 duration-300 text-primary hover:text-primary font-semibold ${isActive  ? " underline underline-offset-6 decoration-white " : "text-background-700"}`}>
-                                            <Link to={item.link} onClick={() => setActive(item.link)}>
+                                            <a href={item.link} onClick={() => setActive(item.link)}>
                                                 {item.name}
-                                            </Link>
+                                            </a>
                                         </li>
                                     )
                                 })}
@@ -152,9 +152,9 @@ useEffect(() => {
                             const isActive = active === item.link;
                             return(
                                 <li key={item.id} className={`m-5 text-left hover:text-secondary duration-300 ${isActive  ? " text-primary font-bold" : "text-background-700"}`}>
-                                    <Link to={item.link} onClick={() => {toggleopen(), setActive(item.link)}} >
+                                    <a href={item.link} onClick={() => {toggleopen(), setActive(item.link)}} >
                                         {item.name}
-                                    </Link>
+                                    </a>
                                 </li>
                             )
                         })}

@@ -1,10 +1,21 @@
-import React from "react";
+import React, { useRef } from "react";
+import { fadeUp } from "../utils/animation";
+import { useGSAP } from "@gsap/react";
 
 
 
 const Hero:React.FC = () => {
+
+    const heroRef = useRef<HTMLDivElement | null>(null);
+    
+      useGSAP(() => {
+        if (heroRef.current) {
+        fadeUp(heroRef.current);
+      }
+      }, { scope: heroRef });
+
     return(
-        <section id="#home" 
+        <section id="home" 
         className="h-lvh md:h-[90vh] lg:h-[90vh] max-w-325  bg-cover bg-center relative w-full bg-background overflow-hidden"
         style={{ backgroundImage: "url('/coffee-background2.jpg')" }}
         >
