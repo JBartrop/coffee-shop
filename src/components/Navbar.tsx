@@ -117,7 +117,7 @@ useEffect(() => {
                                 {menuItems.map((item) => {
                                     const isActive = active === item.link;
                                     return(
-                                        <li key={item.id} className={`ml-5 duration-300 text-primary hover:text-primary font-semibold ${isActive  ? " underline underline-offset-6 decoration-white " : "text-background-700"}`}>
+                                        <li key={item.id} className={`md:ml-5 ml-3 duration-300 text-primary hover:text-primary font-semibold ${isActive  ? " underline underline-offset-6 decoration-white " : "text-background-700"}`}>
                                             <Link to={item.link} onClick={() => setActive(item.link)}>
                                                 {item.name}
                                             </Link>
@@ -126,6 +126,9 @@ useEffect(() => {
                                 })}
                             </ul>
                         </div>
+                        <button className="bg-primary text-white px-5 py-2 rounded-full text-sm">
+                          Sign Up
+                        </button>
                     </div>
                     
                     {/* mobile */}

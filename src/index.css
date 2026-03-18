@@ -183,6 +183,16 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
 }
 
+.hero{
+  height:100%;
+  width:100%;
+background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.8)),url("/coffee-background2.jpg");
+background-color: black/5;
+  background-position: center;
+  background-repeat: none;
+  background-size: cover;
+}
+
 
 
 .mobileMenu {
