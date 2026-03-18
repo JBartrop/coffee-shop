@@ -22,13 +22,13 @@ const menuItems: NavbarProps[] = [
     },
     {
         id: 3,
-        name: "Booking",
-        link: "#booking"
+        name: "Menu",
+        link: "#menu"
     },
     {
         id: 4,
-        name: "Menu",
-        link: "#menu"
+        name: "Booking",
+        link: "#booking"
     },
     {
         id: 5,

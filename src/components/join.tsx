@@ -6,13 +6,13 @@ import { fadeUp } from "../utils/animation";
 
 
 const Join:React.FC = () => {
-          const joinRef = useRef<HTMLDivElement | null>(null);
+    const joinRef = useRef<HTMLDivElement | null>(null);
         
-              useGSAP(() => {
-              if (joinRef.current) {
-              fadeUp(joinRef.current);
-            }
-            }, { scope: joinRef });
+    useGSAP(() => {
+      if (joinRef.current) {
+        fadeUp(joinRef.current);
+      }
+    }, { scope: joinRef });
     return(
         <section className="p-2 md:p-4 lg:px-20 my-20 ">
 
@@ -25,7 +25,7 @@ const Join:React.FC = () => {
               </p>
             </div> */}
 
-            <div ref={joinRef} className="body lg:py-40 rounded-xl py-30 md:px-10 sm:px-4 p-1 relative overflow-hidden">
+            <div ref={joinRef} className="body lg:py-30 rounded-xl py-20 md:px-10 sm:px-4 p-1 relative overflow-hidden">
                 <div className="absolute inset-0  before:content-[''] before:absolute before:inset-0">
                   <img src={"/coffee-background3.jpeg"}  alt="joinImage"  className="w-full h-full object-cover  brightness-60  z-1" />
                 </div>
@@ -40,12 +40,13 @@ const Join:React.FC = () => {
                 </div>
 
                  <div className="container relative text-white z-2 text-left">
-                    <h2 className="text-white text-4xl font-bold mb-4">
+                    <h2 className="text-white text-4xl font-bold mb-2">
                       Sign Up For Our Newsletter.
                     </h2>
                     <p>connect with our community wherever you are to get the latest updates</p>
+                    <input type="email" placeholder="enter your email" className="py-1 px-2 outline-0 border rounded-md block my-1 w-80 bg-background text-foreground border-secondary" />
                     <button
-                      className="bg-primary my-3 button rounded-lg p-3 text-white w-40"
+                      className="bg-primary my-3 button rounded-lg p-2 border border-secondary text-white w-40"
                     >
                       Join Today
                     </button>

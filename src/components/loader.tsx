@@ -18,7 +18,7 @@ const Loader: React.FC = () => {
     return (
             <section className="loader">
             
-                <div className="Loader overflow-hidden bg-secondary/70 flex z-1000 h-screen w-full fixed items-center justify-center text-center min-h-screen sm:p-20 font-(family-name:--font-geist-sans">
+                <div className="Loader overflow-hidden bg-secondary/30 flex z-1000 h-screen w-full fixed items-center justify-center text-center min-h-screen sm:p-20 font-(family-name:--font-geist-sans">
                     <div className="flex flex-col items-center  gap-6">
                         <div className="w-30 h-30 border-4 border-t-transparent border-primary rounded-full animate-spin"></div>
                         <div className="absolute inset-0 flex items-center justify-center">
