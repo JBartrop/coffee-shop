@@ -106,7 +106,7 @@ useEffect(() => {
     return (
         <section>
             <header>
-                <nav className="fixed bg-background/50 bg-opacity-50 backdrop-blur-sm max-w-310  ease-in-out p-5 rounded-lg border-background/40 border text-foreground top-8 left-1/2 transform -translate-x-1/2 w-11/12 h-19 z-100 duration-300">
+                <nav className="fixed bg-background/50 bg-opacity-50 backdrop-blur-sm max-w-310  ease-in-out p-5 rounded-lg border-background/70 border text-foreground top-8 left-1/2 transform -translate-x-1/2 w-11/12 h-19 z-100 duration-300">
                     {/* desktop */}
                     <div className="max-w-325 mx-auto sm:flex hidden justify-between items-center ">
                         <div className="icon">
