@@ -234,7 +234,7 @@ background-color: black/5;
   width: 100%;
   border-radius: 9999px;
   --tw-bg-opacity: 1;
-  background-color: hsl(var(--background));;
+  background-color: hsl(var(--primary));;
   transition-duration: 200ms;
 }
 

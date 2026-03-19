@@ -25,6 +25,15 @@ const About:React.FC = () => {
         <section ref={serviceRef} className="max-[640px]:mx-5 mx-10 md:mx-15 lg:mx-20 mt-15 grid grid-cols-1 p-5 rounded-2xl bg-secondary/70 col-span-1 md:grid-cols-3 md:col-span-3 gap-2">
 
             <div className="w-full relative h-40">
+                  {/* Glass Text at Top Right */}
+                <div className="absolute top-3 right-6 z-10">
+                  <div className="backdrop-blur-md bg-white/20 border border-white/20 rounded-lg px-4 py-1 shadow-lg">
+                    <p className="text-white text-sm font-light tracking-wider">
+                      <span className="font-semibold">Cream</span>
+                    </p>
+                  </div>
+                </div>
+
                 <img src={"/coffee-image3.jpg"} alt="coffeeImage3" className=" w-full h-full object-cover brightness-60 rounded-lg " />
                 <div className="absolute text-white inset-0 flex flex-col text-center p-2 items-center justify-center z-5">
                     <h1 className="text-xl font-semibold">Elegance in White</h1>
@@ -33,6 +42,15 @@ const About:React.FC = () => {
             </div>
 
             <div className="w-full relative h-40">
+                 {/* Glass Text at Top Right */}
+                <div className="absolute top-3 right-6 z-10">
+                  <div className="backdrop-blur-md bg-white/20 border border-white/20 rounded-lg px-4 py-1 shadow-lg">
+                    <p className="text-white text-sm font-light tracking-wider">
+                      <span className="font-semibold">Dark</span>
+                    </p>
+                  </div>
+                </div>
+
                 <img src={"/coffee-image3.jpg"} alt="coffeeImage3" className=" w-full h-full object-cover brightness-60 rounded-lg " />
                 {/* <div className="absolute inset-0 bg-black/30 rounded-lg" /> */}
                 <div className="absolute text-white inset-0 flex flex-col text-center p-2 items-center justify-center z-5">
@@ -42,6 +60,15 @@ const About:React.FC = () => {
             </div>
 
             <div className="w-full relative h-40">
+                 {/* Glass Text at Top Right */}
+                <div className="absolute top-3 right-6 z-10">
+                  <div className="backdrop-blur-md bg-white/20 border border-white/20 rounded-lg px-4 py-1 shadow-lg">
+                    <p className="text-white text-sm font-light tracking-wider">
+                      <span className="font-semibold">Milk</span>
+                    </p>
+                  </div>
+                </div>
+
                 <img src={"/coffee-image3.jpg"} alt="coffeeImage3" className=" w-full h-full object-cover brightness-60 rounded-lg " />
                 <div className="absolute text-white inset-0 flex flex-col text-center p-2 items-center justify-center z-5">
                     <h1 className="text-xl font-semibold">Fullness of the Day</h1>
