@@ -1,70 +1,135 @@
 import { useGSAP } from "@gsap/react";
-import React, { useRef } from "react";
-// import { useNavigate } from "react-router-dom";
+import React, { useRef, useState } from "react";
 import { fadeUp } from "../utils/animation";
 
+const Join: React.FC = () => {
+  const joinRef = useRef<HTMLDivElement | null>(null);
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
 
-
-const Join:React.FC = () => {
-    const joinRef = useRef<HTMLDivElement | null>(null);
-        
-    useGSAP(() => {
+  useGSAP(
+    () => {
       if (joinRef.current) {
         fadeUp(joinRef.current);
       }
-    }, { scope: joinRef });
-    return(
-        <section className="p-2 md:p-4 lg:px-20 my-20 ">
+    },
+    { scope: joinRef }
+  );
 
-            {/* <div className='header text-center mb-8'>
-              <h1 className="text-3xl md:text-4xl font-bold mb-2">
-                <span className="text-primary">Explore the </span>Zetstories platoform
-              </h1>
-              <p className="text-muted-foreground">
-                learn the recognition secrets shared by creators around the world.
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (!email.trim()) return;
+
+    setSubmitted(true);
+    setEmail("");
+  };
+
+  return (
+    <section className="my-16 px-5 md:my-20 md:px-10 lg:px-20 lg:my-28">
+      <div
+        ref={joinRef}
+        className="relative min-h-[520px] overflow-hidden rounded-3xl shadow-2xl"
+      >
+        {/* Background */}
+        <img
+          src="/coffee-background3.jpeg"
+          alt="Coffee House community"
+          className="absolute inset-0 h-full w-full object-cover brightness-[0.45] transition duration-700 hover:scale-105"
+        />
+
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/40 to-primary/20" />
+
+        {/* Decorative glow */}
+        <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-primary/20 blur-[100px]" />
+
+        <div className="pointer-events-none absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-primary/10 blur-[100px]" />
+
+        {/* Top badge */}
+        <div className="absolute right-5 top-5 z-10 md:right-8 md:top-8">
+          <div className="rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-md">
+            <p className="text-xs font-medium tracking-widest text-white/90">
+              CONNECT <span className="mx-1 text-white/40">·</span> JOIN TODAY
+            </p>
+          </div>
+        </div>
+
+        {/* Main content */}
+        <div className="relative z-10 flex min-h-[520px] items-center px-6 py-20 sm:px-10 md:px-16 lg:px-20">
+          <div className="max-w-2xl">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.35em] text-white/60">
+              Stay in the loop
+            </p>
+
+            <h2 className="max-w-xl text-4xl font-bold leading-[1.05] tracking-tight text-white md:text-5xl lg:text-6xl">
+              Good coffee.
+              <span className="block text-primary">
+                Better company.
+              </span>
+            </h2>
+
+            <p className="mt-6 max-w-lg text-sm leading-7 text-white/70 md:text-base">
+              Join the Coffee House community and get the latest updates,
+              seasonal drinks, special offers, and stories delivered straight
+              to your inbox.
+            </p>
+
+            {/* Form */}
+            <form
+              onSubmit={handleSubmit}
+              className="mt-8 flex w-full max-w-lg flex-col gap-3 sm:flex-row"
+            >
+              <div className="flex flex-1 items-center rounded-xl border border-white/20 bg-white/10 px-4 backdrop-blur-md transition focus-within:border-primary/60 focus-within:bg-white/15">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(event) => {
+                    setEmail(event.target.value);
+                    setSubmitted(false);
+                  }}
+                  placeholder="Your email address"
+                  required
+                  className="w-full bg-transparent py-3.5 text-sm text-white outline-none placeholder:text-white/40"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="rounded-xl bg-primary px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/80 hover:shadow-lg"
+              >
+                Join Today
+              </button>
+            </form>
+
+            {/* Success */}
+            {submitted && (
+              <p className="mt-4 text-sm font-medium text-primary">
+                You&apos;re in. Welcome to the Coffee House community.
               </p>
-            </div> */}
+            )}
 
-            <div ref={joinRef} className="body lg:py-30 rounded-xl py-20 md:px-10 sm:px-4 p-1 relative overflow-hidden">
-                <div className="absolute inset-0  before:content-[''] before:absolute before:inset-0">
-                  <img src={"/coffee-background3.jpeg"}  alt="joinImage"  className="w-full h-full object-cover  brightness-60  z-1" />
-                </div>
+            <p className="mt-4 text-xs text-white/40">
+              No spam. Just coffee, community and occasional good news.
+            </p>
+          </div>
+        </div>
 
-                  {/* Glass Text at Top Right */}
-                <div className="absolute top-6 right-6 z-10">
-                  <div className="backdrop-blur-md bg-white/20 border border-white/20 rounded-lg px-4 py-2 shadow-lg">
-                    <p className="text-white text-sm font-light tracking-wider">
-                      <span className="font-semibold">Connect</span> · join today
-                    </p>
-                  </div>
-                </div>
+        {/* Bottom badge */}
+        <div className="absolute bottom-5 left-5 z-10 md:bottom-8 md:left-8">
+          <div className="rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-md">
+            <p className="text-xs tracking-widest text-white/70">
+              COMMUNITY <span className="mx-1 text-white/30">·</span> COFFEE
+              <span className="mx-1 text-white/30">·</span> CONNECTION
+            </p>
+          </div>
+        </div>
 
-                 <div className="container relative text-white z-2 text-left">
-                    <h2 className="text-white text-4xl font-bold mb-2">
-                      Sign Up For Our Newsletter.
-                    </h2>
-                    <p>connect with our community wherever you are to get the latest updates</p>
-                    <input type="email" placeholder="enter your email" className="py-1 px-2 outline-0 border rounded-md block my-1 w-80 bg-background text-foreground border-secondary" />
-                    <button
-                      className="bg-primary my-3 button rounded-lg p-2 border border-secondary text-white w-40"
-                    >
-                      Join Today
-                    </button>
-                 </div>
-
-                   {/* Glass Text at Bottom left */}
-                <div className="absolute bottom-6 left-6 z-10">
-                  <div className="backdrop-blur-md bg-white/20 border border-white/20 rounded-lg px-4 py-2 shadow-lg">
-                    <p className="text-white text-sm font-light tracking-wider">
-                      <span className="font-semibold">Community</span> · connect
-                    </p>
-                  </div>
-                </div>
-            </div>
-            
-
-        </section>
-    )
-}
+        {/* Decorative circle */}
+        <div className="pointer-events-none absolute bottom-[-100px] right-[-60px] hidden h-72 w-72 rounded-full border border-white/10 md:block" />
+      </div>
+    </section>
+  );
+};
 
 export default Join;
